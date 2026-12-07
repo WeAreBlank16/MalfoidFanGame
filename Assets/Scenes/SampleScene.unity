@@ -578,6 +578,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -4327321129474003597, guid: 045921237bed8e34cacb8e7c36cc08a6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1172869164}
+    - targetCorrespondingSourceObject: {fileID: -4327321129474003597, guid: 045921237bed8e34cacb8e7c36cc08a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1172869166}
   m_SourcePrefab: {fileID: -3956505258223990651, guid: 045921237bed8e34cacb8e7c36cc08a6, type: 3}
 --- !u!4 &1172869161 stripped
 Transform:
@@ -610,9 +613,34 @@ MonoBehaviour:
   sprintSpeed: 6
   jumpHeight: 1.2
   gravity: -19.62
-  cameraTransform: {fileID: 0}
+  cameraTransform: {fileID: 1515032157}
   mouseSensitivity: 2
   maximumXRotation: 90
+--- !u!143 &1172869166
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1172869163}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1515032156
 GameObject:
   m_ObjectHideFlags: 0

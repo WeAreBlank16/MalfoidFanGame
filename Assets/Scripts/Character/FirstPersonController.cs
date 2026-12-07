@@ -1,5 +1,8 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
+
+[RequireComponent(typeof(CharacterController))]
 public class FirstPersonController : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -16,5 +19,35 @@ public class FirstPersonController : MonoBehaviour
     private CharacterController characterController;
     private Animator animator;
     private Vector3 velocity;
-    private float verticalRotation = 0f;
+    private float xRotation = 0f;
+    
+    
+    void Start()
+    {
+        characterController = GetComponent<CharacterController>();
+        
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        
+    }
+
+    void Update()
+    {
+        HandleLookDirection();
+    }
+    
+    private void HandleLookDirection()
+    {
+        
+        float horizontal = Input.GetAxis("Mouse X") * mouseSensitivity;
+        float vertical =   Input.GetAxis("Mouse Y") * mouseSensitivity;
+        
+        xRotation -= vertical;
+        xRotation = Mathf.Clamp(xRotation, -maximumXRotation, maximumXRotation);
+        
+        cameraTransform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+
+        transform.Rotate(Vector3.up * horizontal);
+    }
 }
+
